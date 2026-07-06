@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — QuietLedger</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; line-height: 1.6; color: #1d1a15; background: #f6f1e7; }
+  h1 { font-size: 1.6em; margin-bottom: 0.2em; }
+  h2 { font-size: 1.15em; margin-top: 1.8em; border-bottom: 1px solid #e0d8c5; padding-bottom: 0.3em; }
+  a { color: #8a611f; }
+  .meta { color: #6b6459; font-size: 0.9em; margin-bottom: 2em; }
+  code { background: #eee4d0; padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>Privacy Policy — QuietLedger</h1>
+<p class="meta"><strong>Effective date:</strong> July 6, 2026<br>
+<strong>Contact:</strong> <a href="mailto:danielong3011@gmail.com">danielong3011@gmail.com</a></p>
+
+<p>QuietLedger ("the App", "we", "us") is a personal budgeting app that automatically
+imports and categorizes your bank transactions so you can track spending without
+manual entry. This policy explains what data the App collects, why, and how it's
+handled.</p>
+
+<h2>1. What we collect</h2>
+<p><strong>Account information.</strong> When you sign in with Google or Apple, we receive your
+name, email address, and a unique account identifier from that provider. We use
+this only to create and secure your QuietLedger account.</p>
+
+<p><strong>Gmail data (optional, requires your explicit consent).</strong> If you connect Gmail,
+the App requests <strong>read-only</strong> access (<code>gmail.readonly</code>) to your mailbox. We use
+this solely to detect transaction notification emails from supported banks (e.g.
+PayNow transfer confirmations, card spend alerts) and extract the transaction
+amount, merchant/counterparty name, and date/time. We do not read, store, or
+process the content of any other email. Full email bodies are fetched transiently
+to run this extraction and are not stored — only the derived transaction fields
+(amount, merchant, date, source) are saved to your account.</p>
+
+<p><strong>SMS data (optional, via an Apple Shortcut you control).</strong> If you use the
+companion Shortcut for SMS-based bank alerts, message text you select is parsed
+<em>on your device</em> and only the derived transaction fields (amount, merchant, date)
+are sent to our servers — never the raw message text or your other messages.</p>
+
+<p><strong>Transaction and account data you provide.</strong> Bank/e-wallet institution names,
+account nicknames, card nicknames (no card numbers are ever collected or stored),
+transaction amounts, merchant names, categories, budgets you set, and any notes
+you add manually.</p>
+
+<p><strong>Merchant categorization via AI.</strong> When a merchant can't be automatically
+categorized from your own history, we send only the merchant name (never the
+amount, account, or any other transaction detail) to Anthropic's Claude API to
+suggest a category. See Anthropic's own privacy policy for how they handle API
+inputs.</p>
+
+<h2>2. What we do not collect</h2>
+<p>We do not collect your bank login credentials, card numbers, CVV/PINs, or your
+full email/SMS content beyond the transaction fields described above. We do not
+sell your data to third parties, and we do not use your financial data for
+advertising.</p>
+
+<h2>3. How we store and protect your data</h2>
+<ul>
+<li>All data is stored in a Postgres database (via Supabase) with row-level
+  security, so your data is only ever accessible to your own authenticated
+  account — enforced at the database layer, not just in the app.</li>
+<li>Gmail refresh tokens are encrypted at rest using Supabase Vault and are never
+  stored in plaintext or exposed to the client app.</li>
+<li>Server-side functions that process your data run in isolated, access-controlled
+  environments and validate the caller's identity before returning or modifying
+  any data.</li>
+</ul>
+
+<h2>4. Third-party services we use</h2>
+<ul>
+<li><strong>Supabase</strong> — database hosting, authentication, and server-side functions.</li>
+<li><strong>Google (Gmail API, Sign in with Google)</strong> — optional email-based transaction
+  import and sign-in.</li>
+<li><strong>Apple (Sign in with Apple)</strong> — sign-in.</li>
+<li><strong>Anthropic (Claude API)</strong> — merchant name categorization only (see above).</li>
+</ul>
+
+<h2>5. Your controls</h2>
+<ul>
+<li>You can disconnect Gmail access at any time from Settings, which revokes our
+  access token and stops all future email scanning.</li>
+<li>You can delete individual transactions, accounts, or your entire account and
+  all associated data from Settings.</li>
+<li>You can request a full export or deletion of your data by emailing
+  <a href="mailto:danielong3011@gmail.com">danielong3011@gmail.com</a>.</li>
+</ul>
+
+<h2>6. Data retention</h2>
+<p>We retain your data for as long as your account is active. If you delete your
+account, all associated data (transactions, accounts, budgets, Gmail connection
+tokens) is permanently deleted within 30 days.</p>
+
+<h2>7. Children's privacy</h2>
+<p>QuietLedger is not directed at children under 13, and we do not knowingly
+collect data from them.</p>
+
+<h2>8. Changes to this policy</h2>
+<p>We may update this policy as the App evolves. Material changes will be
+communicated in-app or via the email associated with your account.</p>
+
+<h2>9. Contact</h2>
+<p>Questions about this policy or your data: <a href="mailto:danielong3011@gmail.com">danielong3011@gmail.com</a></p>
+
+<p style="margin-top:3em"><a href="./">&larr; Back</a></p>
+</body>
+</html>
